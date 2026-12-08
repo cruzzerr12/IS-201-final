@@ -1,0 +1,49 @@
+/* Page colors, type, and link states */
+:root { color-scheme: light; --forest: #203c30; --cream: #f5f1e8; --ink: #292d29; --sage: #71866b; }
+* { box-sizing: border-box; }
+body { margin: 0; background-color: var(--cream); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12; margin: 0 0 .65em; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.7rem); max-width: 15ch; margin-bottom: 0; }
+h2 { color: var(--forest); font-size: clamp(1.8rem, 4vw, 3rem); }
+h3 { font-size: 1.4rem; }
+a { color: #254d39; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid #b06b26; outline-offset: 4px; }
+.skip { position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .5rem; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+
+/* Site navigation and photographic header */
+.site-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; padding: 1rem max(1.25rem, calc((100% - 72rem) / 2)); background: var(--forest); }
+.site-bar a { color: white; font-weight: 650; }
+.site-bar nav { display: flex; flex-wrap: wrap; gap: .55rem 1.1rem; }
+.hero-section { padding: clamp(4rem, 12vw, 9rem) max(1.25rem, calc((100% - 72rem) / 2)); background: linear-gradient(90deg, #0d2219e8, #10291a70), url('../assets/img/wind-river.jpg') center 47% / cover; color: white; }
+.hero-section p { font-weight: 650; margin: 0 0 1rem; }
+
+/* Stacked sections and responsive destination cards */
+main { max-width: 74.5rem; margin: auto; padding: 0 1.25rem; }
+.section { padding: clamp(2rem, 5vw, 4rem) 0; }
+.section + .section { border-top: 1px solid #a9b5a6; }
+.activities-container, .destination-grid { display: grid; gap: 1.3rem; }
+.activities-container { grid-template-columns: 1.15fr 1fr; align-items: start; }
+.activity-list { margin: 0; padding: 1.4rem 1rem 1.4rem 2.7rem; background: white; border-left: 4px solid var(--sage); }
+.activity-list > li + li { margin-top: .8rem; }
+.destination-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+figure { margin: 0; background: white; border: 1px solid #bdc6bb; }
+figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+figcaption { padding: 1.1rem; }
+
+/* Media fills the available width. The dashboard can scroll when necessary. */
+.video-container { max-width: 55rem; aspect-ratio: 16 / 9; background: var(--forest); }
+.video-container iframe { width: 100%; height: 100%; border: 0; display: block; }
+.tableau-container { max-width: 100%; overflow: auto; background: white; border: 1px solid #bdc6bb; }
+tableau-viz { display: block; width: 1100px; }
+.game-section { text-align: center; }
+.action { display: inline-block; padding: .7rem 1.1rem; background: var(--forest); color: white; border-radius: .25rem; font-weight: 700; text-decoration: none; }
+.action:hover { background: #345846; }
+@media (min-width: 1150px) {
+  .dashboard-scroll-note { display: none; }
+}
+@media (max-width: 740px) {
+  .activities-container { grid-template-columns: 1fr; }
+  .destination-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+}
